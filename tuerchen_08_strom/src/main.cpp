@@ -198,7 +198,7 @@ void scannen(bool melden) {
     waehle(oledPaar);
     oled.begin(SSD1306_SWITCHCAPVCC, OLED_ADR, true, false);   // false: wire nicht auf standardpins zuruecksetzen
     oled.cp437(true);
-    waehle(oledPaar); oled.ssd1306_command(SSD1306_SETCONTRAST); oled.ssd1306_command(0xFF);   // hell fuers video
+    waehle(oledPaar); oled.ssd1306_command(SSD1306_SETCONTRAST); oled.ssd1306_command(0xFF);   // volle helligkeit
     Serial.println("OLED initialisiert");
   }
   if (inaPaar != KEIN) {

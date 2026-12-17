@@ -1,4 +1,4 @@
-// payoff shot: oled proves the firebeetle 2 esp32-c6 keeps running on battery
+// firebeetle 2 esp32-c6 on battery: the oled shows the board keeps running without usb
 #include <Wire.h>
 #include <U8g2lib.h>
 

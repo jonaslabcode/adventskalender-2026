@@ -1,24 +1,26 @@
-# Elektronik-Adventskalender 2026: Code
+# Elektronik-Adventskalender 2026: Code zum Nachbauen
 
-Ein Ordner je Türchen (`tuerchen_NN_<thema>`). Arduino-Sketches: Ordnername = Sketchname.
+Code, Schaltpläne und Bauteillisten zum Elektronik-Adventskalender von jonas_lab_. Ein Ordner je Türchen, jeder mit eigener Anleitung: Foto, Video, Bauteile, Verkabelung mit Schaltplan und Schritt für Schritt zum Flashen.
 
-| Türchen | Ordner | Board |
-|---|---|---|
-| 1 | tuerchen_01_boot_rennen | XIAO ESP32-C6 + Raspberry Pi 4 |
-| 5 | tuerchen_05_oled | NodeMCU V3 (ESP8266), SSD1306 128x64 I2C |
-| 6 | tuerchen_06_rund | NodeMCU V3 (ESP8266), GC9A01 1,28" rund SPI (DC an D3, nicht D6/MISO) |
-| 7 | tuerchen_07_thermostat | NodeMCU V3 (ESP8266), GC9A01 wie Türchen 6 + Rotary Encoder KY-040 |
-| 8 | tuerchen_08_strom | NodeMCU V3 (ESP8266), INA226 (D6/D7) + SSD1306 (D2/D1), LED an D5; PlatformIO: `pio run -t upload` |
-| 10 | tuerchen_10_akku | FireBeetle 2 ESP32-C6, SSD1306, Akku direkt am Board |
-| 12 | tuerchen_12_fuel_gauge | FireBeetle 2 ESP32-C6, MAX17048 Fuel Gauge + SSD1306 |
-| 14 | tuerchen_14_pflanzensensor | FireBeetle 2 ESP32-C6, Grove kapazitiver Feuchtesensor + SSD1306 128x32 (`pflanzensensor_kalibrierung`, dann `pflanzensensor_oled`) |
-| 15 | tuerchen_15_relais | FireBeetle 2 ESP32-C6, Relais an GPIO18 |
-| 16 | tuerchen_16_mosfet_pumpe | FireBeetle 2 ESP32-C6, IRLZ44N + 12-V-Pumpe; Rust (esp-hal), `./flash.sh` |
-| 17 | tuerchen_17_kippschalter | FireBeetle 2 ESP32-C6, ON-ON-Kippschalter + OLED; Rust (esp-hal), `./flash.sh` |
+**Neu dabei?** Zuerst [Einstieg](EINSTIEG.md) lesen: Dort steht, was du auf dem Rechner installieren musst (Arduino IDE, Boardpakete, Treiber, PlatformIO, Rust, MicroPython), für Windows, macOS und Linux.
 
-Flashen (Beispiel Türchen 5):
+| Türchen | Anleitung | Board | Sprache |
+|---|---|---|---|
+| 1 | [ESP32 vs. Raspberry Pi: Wer bootet schneller?](tuerchen_01_boot_rennen/) | XIAO ESP32-C6, Raspberry Pi 4 | Arduino, Shell |
+| 5 | [ESP8266 OLED Display anschließen](tuerchen_05_oled/) | NodeMCU (ESP8266) | Arduino |
+| 6 | [Rundes Display GC9A01 am ESP8266 anschließen](tuerchen_06_rund/) | NodeMCU (ESP8266) | Arduino |
+| 7 | [Rotary Encoder am ESP8266: Drehgeber als Thermostat](tuerchen_07_thermostat/) | NodeMCU (ESP8266) | Arduino |
+| 8 | [Strom messen mit INA226 am ESP8266](tuerchen_08_strom/) | NodeMCU (ESP8266) | PlatformIO |
+| 10 | [ESP32 mit Akku betreiben: FireBeetle 2 ESP32-C6](tuerchen_10_akku/) | FireBeetle 2 ESP32-C6 | Arduino |
+| 12 | [ESP32 Akku in Prozent: Fuel Gauge MAX17048](tuerchen_12_fuel_gauge/) | FireBeetle 2 ESP32-C6 | Arduino |
+| 14 | [Bodenfeuchtesensor am ESP32: Feuchte in Prozent](tuerchen_14_pflanzensensor/) | FireBeetle 2 ESP32-C6 | Arduino |
+| 15 | [Relais am ESP32 anschließen: Pumpe schalten](tuerchen_15_relais/) | FireBeetle 2 ESP32-C6 | Arduino |
+| 16 | [Pumpe mit MOSFET und ESP32 per PWM steuern](tuerchen_16_mosfet_pumpe/) | FireBeetle 2 ESP32-C6 | Rust |
+| 17 | [Kippschalter am ESP32: Pull-up und Entprellen](tuerchen_17_kippschalter/) | FireBeetle 2 ESP32-C6 | Rust |
+| 19 | [HC-SR04 Ultraschallsensor am Raspberry Pi Pico: Alarmanlage](tuerchen_19_alarmanlage/) | Raspberry Pi Pico | MicroPython |
 
-```sh
-arduino-cli compile -b esp8266:esp8266:nodemcuv2 tuerchen_05_oled
-arduino-cli upload -b esp8266:esp8266:nodemcuv2 -p /dev/cu.usbserial-XXXX tuerchen_05_oled
-```
+Türchen ohne Eintrag haben keinen eigenen Code (Grundlagen wie Breadboard, Widerstand oder Labornetzteil) oder kommen noch dazu.
+
+Die Bauteillisten enthalten Affiliate-Links, jeweils mit * gekennzeichnet. Als Amazon-Partner verdiene ich an qualifizierten Käufen. Für dich ändert sich am Preis nichts.
+
+Lizenz: MIT, siehe [LICENSE](LICENSE).

@@ -1,6 +1,22 @@
-# MOSFET-Pumpe (Türchen 16)
+# Pumpe mit MOSFET und ESP32 per PWM steuern (Türchen 16)
 
 12-V-Pumpe über einen IRLZ44N (Low-Side) per PWM stufenlos regeln. FireBeetle 2 ESP32-C6, Rust mit esp-hal 1.3 und Embassy (esp-rtos).
+
+![Aufbau](bilder/aufbau.jpg)
+
+## Bauteile
+
+- FireBeetle 2 ESP32-C6*: https://link.amazon/B07QEEqd9
+- IRLZ44N N-Kanal-MOSFET (Logic Level)*: https://link.amazon/B0cMJdJaH
+- 12-V-Peristaltikpumpe*: https://link.amazon/B01rJeLEy
+- OLED-Display 0,91" (SSD1306, 128x32)*: https://amzn.to/4w2Az2K
+- Widerstand 330 Ω und Widerstand 10 kΩ (Sortiment*: https://link.amazon/B0huGrJRV)
+- Freilaufdiode (an der Pumpe)
+- Netzteil 12 V (im Video ein Labornetzteil)
+- Breadboard*: https://amzn.to/4fMlcFA
+- Dupont-Kabel*: https://amzn.to/4fKjiFl
+
+*Affiliate-Link: Als Amazon-Partner verdiene ich an qualifizierten Käufen. Für dich ändert sich am Preis nichts.
 
 ## Flashen
 
@@ -27,14 +43,34 @@ Voraussetzung: `rustup` und `espflash` (beides über Homebrew installiert). Die 
 
 ## Verkabelung
 
-- GPIO18 → 330 Ω → Gate IRLZ44N
-- 10 kΩ zwischen Gate und GND (hält das Gate beim Booten und Flashen unten)
-- Drain → Pumpe Minus
-- Source → GND
-- Pumpe Plus → Netzteil Plus (12 V)
-- Freilaufdiode direkt an der Pumpe, Kathode an Plus
-- ESP-GND und Netzteil-Minus verbunden
-- OLED SSD1306 128×32 (Adresse 0x3C) an den I2C-Pins: SDA GPIO19, SCL GPIO20, VCC 3V3, GND
+![Schaltplan](bilder/schaltplan.png)
+
+Der Schaltplan zeigt die Leistungsseite mit MOSFET, Gate-Widerständen und Pumpe. Der Pin "GPIO" im Bild ist GPIO18. Die Freilaufdiode (parallel zur Pumpe) und das OLED sind dort nicht eingezeichnet, siehe Tabelle.
+
+| Bauteil-Pin | Board-Pin / Anschluss |
+|---|---|
+| Gate IRLZ44N | GPIO18 über 330 Ω |
+| Gate IRLZ44N | 10 kΩ nach GND (hält das Gate beim Booten und Flashen unten) |
+| Source IRLZ44N | GND |
+| Drain IRLZ44N | Pumpe Minus |
+| Pumpe Plus | Netzteil Plus (12 V) |
+| Freilaufdiode | direkt an der Pumpe, Kathode an Plus |
+| Netzteil Minus | mit GND des ESP verbunden |
+| OLED SDA | GPIO19 |
+| OLED SCL | GPIO20 |
+| OLED VCC | 3V3 |
+| OLED GND | GND |
+
+OLED: SSD1306 128x32, I2C-Adresse 0x3C.
+
+## Software
+
+Du brauchst:
+
+- [Rust für ESP32](../EINSTIEG.md#rust-esp32) (rustup und espflash)
+- [USB-Treiber](../EINSTIEG.md#usb-treiber), falls das Board nicht erkannt wird
+
+Die Bibliotheken (esp-hal, esp-rtos, embassy, ssd1306, embedded-graphics) lädt Cargo beim ersten Bauen automatisch.
 
 ## OLED
 
@@ -66,3 +102,5 @@ MIN_DUTY ist der kleinste Duty, bei dem die Pumpe aus dem Stillstand sicher anl�
 Alle Werte stehen oben in `src/main.rs`: `PUMP_GPIO` (18), PWM-Frequenz (20 kHz), Auflösung (10 bit), `MIN_DUTY`, `KICK_MS`, Demo-Zeiten, Log-Raster der Rampe, Entprellzeit der Taste, OLED-Drehung und Bildrate.
 
 Hinweis für die Kamera: Mit `KICK_MS = 150` beginnt jede Rampe mit 150 ms Vollgas, bevor sie auf MIN_DUTY fällt. Wenn das im Bild stört und die Pumpe auch ohne Kick anläuft, `KICK_MS = 0` setzen.
+
+[Zurück zur Übersicht](../README.md)

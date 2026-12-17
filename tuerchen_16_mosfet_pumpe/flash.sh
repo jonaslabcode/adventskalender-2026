@@ -4,6 +4,9 @@
 # falsche rustc auf und rust-toolchain.toml (1.100.1) greift nicht
 set -e
 cd "$(dirname "$0")"
-PATH="$(brew --prefix rustup)/bin:$PATH"
+# nur macOS mit homebrew: rustup-proxys vor homebrew-rust stellen
+if command -v brew >/dev/null 2>&1 && brew --prefix rustup >/dev/null 2>&1; then
+  PATH="$(brew --prefix rustup)/bin:$PATH"
+fi
 export PATH
 exec cargo run --release "$@"

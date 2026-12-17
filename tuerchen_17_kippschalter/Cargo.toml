@@ -5,7 +5,7 @@ edition = "2024"
 publish = false
 
 [features]
-# für shot 5.2: GPIO3 ohne pull-up und ohne entprellen, der offene pin "rät"
+# fehler-demo: GPIO3 ohne pull-up und ohne entprellen, der offene pin "rät"
 ohne-pullup = []
 
 [dependencies]

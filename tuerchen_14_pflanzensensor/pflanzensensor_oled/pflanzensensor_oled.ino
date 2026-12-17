@@ -1,4 +1,4 @@
-// firebeetle 2 esp32-c6: soil moisture in percent on the 128x32 oled, payoff for door 14
+// firebeetle 2 esp32-c6: soil moisture in percent on the 128x32 oled
 #include <Wire.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>

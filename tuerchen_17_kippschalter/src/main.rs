@@ -1,6 +1,6 @@
 //! türchen 17: kippschalter (reihe B) an GPIO3 einlesen, OLED zeigt AN oder AUS.
 //! reihe A schaltet die LED rein per hardware, dafür gibt es hier keinen code.
-//! `--features ohne-pullup` baut die fehler-variante für shot 5.2: pin ohne pull-up, ohne entprellen.
+//! `--features ohne-pullup` baut die fehler-variante zur demo: pin ohne pull-up, ohne entprellen.
 #![no_std]
 #![no_main]
 
@@ -132,7 +132,7 @@ type Display<'a> = Ssd1306<
     ssd1306::mode::BufferedGraphicsMode<DisplaySize128x32>,
 >;
 
-/// kopfzeile: pull-up-zustand und zahl der wechsel (zeigt in shot 5.2, wie wild der pin kippt).
+/// kopfzeile: pull-up-zustand und zahl der wechsel (zeigt in der fehler-demo, wie wild der pin kippt).
 /// darunter AN oder AUS groß und mittig.
 fn show(display: &mut Option<Display<'_>>, lever: Lever, changes: u32) {
     let Some(d) = display else { return };
