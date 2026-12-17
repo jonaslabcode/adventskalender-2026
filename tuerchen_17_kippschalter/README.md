@@ -7,7 +7,7 @@ ON-ON-Kippschalter (Hailege MTS-202, 6 Beine) am FireBeetle 2 ESP32-C6. Reihe A 
 ## Bauteile
 
 - FireBeetle 2 ESP32-C6*: https://link.amazon/B07QEEqd9
-- ON-ON-Kippschalter Hailege MTS-202 (6 Beine)
+- Kippschalter Hailege MTS-202, AN/AN, 6 Beine (10 Stück)*: https://link.amazon/B034x8DWZ
 - OLED-Display 0,91" (SSD1306, 128x32)*: https://amzn.to/4w2Az2K
 - LED (Set*: https://link.amazon/B03bFyrpH)
 - Widerstand 330 Ω (Sortiment*: https://link.amazon/B0huGrJRV)
