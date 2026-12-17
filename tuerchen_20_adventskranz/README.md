@@ -9,7 +9,7 @@ Ein WS2812-Ring mit 24 LEDs wird zum digitalen Adventskranz. Der Kranz leuchtet 
 ## Bauteile
 
 - Raspberry Pi Pico W (mit Header)*: https://amzn.to/4yJx9oa
-- WS2812-LED-Ring mit 24 LEDs
+- WS2812 LED-Ring mit 24 LEDs (5V, YWBL-WH)*: https://link.amazon/B06g5YysL
 - Widerstand 330 Ω
 - Breadboard*: https://amzn.to/4fMlcFA
 - Dupont-Kabel*: https://amzn.to/4fKjiFl
