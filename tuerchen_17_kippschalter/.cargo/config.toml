@@ -1,0 +1,15 @@
+[build]
+# esp32-c6 ist risc-v, kein xtensa: stock-toolchain reicht, kein espup
+target = "riscv32imac-unknown-none-elf"
+rustflags = [
+  # linkall.x kommt aus dem esp-hal build-script
+  "-C", "link-arg=-Tlinkall.x",
+  "-C", "force-frame-pointers",
+]
+
+[target.riscv32imac-unknown-none-elf]
+# `cargo run --release` baut, flasht und öffnet den monitor (tastatur geht an den esp)
+runner = "espflash flash --chip esp32c6 --monitor"
+
+[env]
+ESP_LOG = "info"

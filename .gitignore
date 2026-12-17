@@ -1,0 +1,45 @@
+# macos
+.DS_Store
+._*
+.AppleDouble
+.Spotlight-V100
+.Trashes
+
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.mobileprovision
+secrets.*
+arduino_secrets.h
+
+# editoren
+.idea/
+.vscode/
+*.swp
+*~
+
+# builds
+build/
+dist/
+target/
+.pio/
+.build/
+DerivedData/
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.bin
+*.elf
+*.uf2
+
+# agenten
+.claude/
+CLAUDE.md
+AGENTS.md
+graphify-out/

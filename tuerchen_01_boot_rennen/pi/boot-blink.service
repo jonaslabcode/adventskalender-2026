@@ -1,0 +1,10 @@
+[Unit]
+Description=Boot-Rennen: ACT-LED blinkt, sobald das System laeuft
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/boot-blink.sh
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

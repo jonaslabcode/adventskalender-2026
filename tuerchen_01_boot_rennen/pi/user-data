@@ -1,0 +1,22 @@
+#cloud-config
+hostname: bootrennen
+users:
+  - name: jonas
+    groups: [sudo]
+    shell: /bin/bash
+    lock_passwd: true
+bootcmd:
+  - [sh, -c, 'echo "$(date) boot: cloud-init bootcmd" >> /boot/firmware/boot_zeit.txt']
+write_files:
+  - path: /usr/local/bin/boot-blink.sh
+    permissions: '0755'
+    encoding: b64
+    content: IyEvYmluL2Jhc2gKIyBib290LXJlbm5lbjogYWN0LWxlZCBpbSBzZWxiZW4gbXVzdGVyIHdpZSBkZXIgZXNwICgxNTAgYW4sIDE1MCBhdXMsIDE1MCBhbiwgODAwIGF1cykKTEVEPS9zeXMvY2xhc3MvbGVkcy9BQ1QKWyAtZCAiJExFRCIgXSB8fCBMRUQ9L3N5cy9jbGFzcy9sZWRzL2xlZDAKZWNobyBub25lID4gIiRMRUQvdHJpZ2dlciIKIyBtZXNzd2VydCBmdWVyIGpvbmFzOiBrZXJuZWwtdXB0aW1lIGJlaW0gc3RhcnQgZGVzIG11c3RlcnMgKCsgZmlybXdhcmUtemVpdCB2b3IgZGVtIGtlcm5lbCkKZWNobyAiJChkYXRlICcrJUYgJVQnKSBtdXN0ZXJfc3RhcnRfdXB0aW1lPSQoY3V0IC1kJyAnIC1mMSAvcHJvYy91cHRpbWUpcyIgPj4gL2Jvb3QvZmlybXdhcmUvYm9vdF96ZWl0LnR4dAooIHNsZWVwIDQ1OyBzeXN0ZW1kLWFuYWx5emUgPj4gL2Jvb3QvZmlybXdhcmUvYm9vdF96ZWl0LnR4dCAyPiYxOyBzeW5jICkgJgp3aGlsZSB0cnVlOyBkbwogIGVjaG8gMSA+ICIkTEVEL2JyaWdodG5lc3MiOyBzbGVlcCAwLjE1CiAgZWNobyAwID4gIiRMRUQvYnJpZ2h0bmVzcyI7IHNsZWVwIDAuMTUKICBlY2hvIDEgPiAiJExFRC9icmlnaHRuZXNzIjsgc2xlZXAgMC4xNQogIGVjaG8gMCA+ICIkTEVEL2JyaWdodG5lc3MiOyBzbGVlcCAwLjgKZG9uZQo=
+  - path: /etc/systemd/system/boot-blink.service
+    permissions: '0644'
+    encoding: b64
+    content: W1VuaXRdCkRlc2NyaXB0aW9uPUJvb3QtUmVubmVuOiBBQ1QtTEVEIGJsaW5rdCwgc29iYWxkIGRhcyBTeXN0ZW0gbGFldWZ0CgpbU2VydmljZV0KVHlwZT1zaW1wbGUKRXhlY1N0YXJ0PS91c3IvbG9jYWwvYmluL2Jvb3QtYmxpbmsuc2gKUmVzdGFydD1hbHdheXMKCltJbnN0YWxsXQpXYW50ZWRCeT1tdWx0aS11c2VyLnRhcmdldAo=
+runcmd:
+  - [sh, -c, 'echo "$(date) cloud-init runcmd" >> /boot/firmware/boot_zeit.txt']
+  - [systemctl, daemon-reload]
+  - [systemctl, enable, --now, boot-blink.service]

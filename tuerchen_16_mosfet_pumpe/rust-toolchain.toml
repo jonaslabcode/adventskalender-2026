@@ -1,0 +1,4 @@
+[toolchain]
+# esp-hal 1.3 / esp-rtos 0.5 verlangen rust 1.100; gepinnt, damit `stable` unangetastet bleibt
+channel = "1.100.1"
+targets = ["riscv32imac-unknown-none-elf"]
