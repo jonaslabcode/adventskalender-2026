@@ -18,6 +18,7 @@ Code, Schaltpläne und Bauteillisten zum Elektronik-Adventskalender von jonas_la
 | 16 | [Pumpe mit MOSFET und ESP32 per PWM steuern](tuerchen_16_mosfet_pumpe/) | FireBeetle 2 ESP32-C6 | Rust |
 | 17 | [Kippschalter am ESP32: Pull-up und Entprellen](tuerchen_17_kippschalter/) | FireBeetle 2 ESP32-C6 | Rust |
 | 19 | [HC-SR04 Ultraschallsensor am Raspberry Pi Pico: Alarmanlage](tuerchen_19_alarmanlage/) | Raspberry Pi Pico | MicroPython |
+| 20 | [WS2812 LED-Ring am Raspberry Pi Pico: Adventskranz mit MicroPython](tuerchen_20_adventskranz/) | Raspberry Pi Pico W | MicroPython |
 
 Türchen ohne Eintrag haben keinen eigenen Code (Grundlagen wie Breadboard, Widerstand oder Labornetzteil) oder kommen noch dazu.
 
