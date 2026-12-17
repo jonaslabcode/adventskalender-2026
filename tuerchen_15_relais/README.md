@@ -21,8 +21,6 @@ Ein Relais schaltet einen Stromkreis, den der ESP32 selbst nicht treiben kann, h
 
 ![Schaltplan](bilder/schaltplan.png)
 
-Im Bild steht beim Signalpin nur "GPIO". Im Sketch ist es GPIO18.
-
 | Bauteil | Pin am Bauteil | Anschluss |
 |---|---|---|
 | Relais | VCC | 3V3 am FireBeetle 2 |

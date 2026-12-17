@@ -20,6 +20,8 @@ Achtung: Die Polung von Akku-Steckern und Boards ist nicht genormt. Miss vor dem
 
 ## Verkabelung
 
+![Schaltplan](bilder/schaltplan.png)
+
 Der Akku kommt direkt in die JST-Buchse des Boards. Das OLED hängt am I2C-Bus:
 
 | Bauteil | Pin am Bauteil | Pin am FireBeetle 2 |

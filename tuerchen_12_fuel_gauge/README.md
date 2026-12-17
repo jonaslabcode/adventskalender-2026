@@ -20,9 +20,9 @@ Die Akkuspannung allein sagt nicht, wie voll der Akku ist: Unter Last fällt sie
 
 ## Verkabelung
 
-![Schaltplan USB-Erkennung](bilder/schaltplan.png)
+![Schaltplan](bilder/schaltplan.png)
 
-Das Bild zeigt den Spannungsteiler für die USB-Erkennung (GPIO7): 100 kΩ von 5V zur Mitte, von dort 100 kΩ und 47 kΩ in Reihe nach GND. Die 5V werden so auf etwa 3V heruntergeteilt, damit der Pin sie vertragen kann. Im Bild kommen die 5V von einem USB-Modul, bei dir nimmst du den VIN-Pin des FireBeetle (5V vom USB-Kabel).
+Unten rechts im Bild sitzt der Spannungsteiler für die USB-Erkennung (GPIO7): 100 kΩ von 5V zur Mitte, von dort 100 kΩ und 47 kΩ in Reihe nach GND. Die 5V werden so auf etwa 3V heruntergeteilt, damit der Pin sie vertragen kann. Die 5V kommen vom VIN-Pin des FireBeetle (5V vom USB-Kabel).
 
 Akku und Fuel Gauge: Der Akku kommt an den Eingang des MAX17048-Moduls, der Ausgang des Moduls geht in die JST-Buchse des FireBeetle. So misst der Gauge unter Last. Gauge und OLED teilen sich den I2C-Bus.
 

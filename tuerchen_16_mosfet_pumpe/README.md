@@ -1,5 +1,7 @@
 # Pumpe mit MOSFET und ESP32 per PWM steuern (Türchen 16)
 
+**Anleitung im Video:** [MOSFET am ESP32: Pumpe leise und sanft schalten](https://youtu.be/X2zk9anSODg)
+
 12-V-Pumpe über einen IRLZ44N (Low-Side) per PWM stufenlos regeln. FireBeetle 2 ESP32-C6, Rust mit esp-hal 1.3 und Embassy (esp-rtos).
 
 ![Aufbau](bilder/aufbau.jpg)
@@ -44,8 +46,6 @@ Voraussetzung: `rustup` und `espflash` (beides über Homebrew installiert). Die 
 ## Verkabelung
 
 ![Schaltplan](bilder/schaltplan.png)
-
-Der Schaltplan zeigt die Leistungsseite mit MOSFET, Gate-Widerständen und Pumpe. Der Pin "GPIO" im Bild ist GPIO18. Die Freilaufdiode (parallel zur Pumpe) und das OLED sind dort nicht eingezeichnet, siehe Tabelle.
 
 | Bauteil-Pin | Board-Pin / Anschluss |
 |---|---|

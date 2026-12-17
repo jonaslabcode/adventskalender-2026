@@ -12,7 +12,6 @@
 //   RES -> D0
 //   DC  -> D3  (nicht D6: das ist MISO und wird von SPI belegt)
 //   CS  -> D8
-//   (BLK, falls vorhanden -> 3V3)
 //
 // Bibliotheken: Adafruit GC9A01A, Adafruit SSD1306, Adafruit GFX
 // Board: "NodeMCU 1.0 (ESP-12E Module)"

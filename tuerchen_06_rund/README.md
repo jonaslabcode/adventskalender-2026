@@ -32,7 +32,6 @@ Rundes Display (SPI):
 | RES (RST) | D0 |
 | DC | D3 |
 | CS | D8 |
-| BLK (falls vorhanden) | 3V3 |
 
 DC liegt bewusst an D3 und nicht an D6: D6 ist MISO und wird von SPI belegt.
 

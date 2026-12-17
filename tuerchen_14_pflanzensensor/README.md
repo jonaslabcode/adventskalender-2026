@@ -20,7 +20,7 @@ Ein kapazitiver Bodenfeuchtesensor liefert einen Rohwert, der mit der Feuchte si
 
 ![Schaltplan](bilder/schaltplan.png)
 
-Das Grove-Kabel hat vier Adern, genutzt werden drei. Die vierte (im Video weiß) bleibt frei. Das Bild zeigt die Reihenfolge am Sensor, die Pins am Board stehen in der Tabelle.
+Das Grove-Kabel hat vier Adern, genutzt werden drei. Die vierte (im Video weiß) bleibt frei.
 
 | Bauteil | Pin am Bauteil | Pin am FireBeetle 2 |
 |---|---|---|
